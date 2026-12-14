@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huberhomeland | Amazu n'Ibibanza</title>
+
+<style>
+:root{
+  --blue:#0756c9;
+  --navy:#06265b;
+  --gold:#ffbf20;
+  --light:#f4f7fc;
+  --text:#172b4d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:var(--text)}
+a{text-decoration:none;color:inherit}
+
+.top{
+  background:var(--navy);
+  color:#fff;
+  padding:10px 5%;
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+  font-size:14px
+}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 5%;
+  background:#fff;
+  box-shadow:0 2px 10px #0001;
+  position:sticky;
+  top:0;
+  z-index:5
+}
+.brand{font-size:30px;font-weight:800;color:var(--navy)}
+.brand span{color:var(--blue)}
+.links{
+  display:flex;
+  gap:15px;
+  align-items:center;
+  font-weight:bold;
+  flex-wrap:wrap
+}
+.btn{
+  display:inline-block;
+  border:0;
+  border-radius:24px;
+  padding:12px 18px;
+  background:var(--blue);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer
+}
+.btn.sm{padding:9px 14px;font-size:14px}
+.outline{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+
+.hero{
+  min-height:350px;
+  background:
+    linear-gradient(90deg,rgba(6,38,91,0.88),rgba(6,38,91,0.45)),
+    url('hubert-background.jpg');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  padding:50px 6%;
+  color:#fff
+}
+.hero h1{
+  font-size:clamp(34px,5vw,60px);
+  max-width:700px;
+  margin:0 0 14px
+}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:21px;margin:0}
+
+.searchbox{
+  background:#fff;
+  padding:14px;
+  border-radius:14px;
+  display:flex;
+  gap:10px;
+  max-width:1000px;
+  margin-top:28px;
+  box-shadow:0 10px 35px #0003
+}
+.searchbox select,.searchbox input{
+  padding:13px;
+  border:1px solid #e1e7f0;
+  border-radius:8px;
+  min-width:0;
+  flex:1;
+  font-size:15px
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  background:#edf4ff;
+  padding:24px 5%;
+  text-align:center
+}
+.features div{font-weight:bold;color:var(--navy)}
+.features small{
+  display:block;
+  font-weight:normal;
+  margin-top:6px
+}
+
+section{padding:45px 5%}
+.section-title{
+  text-align:center;
+  margin:0 0 8px;
+  font-size:32px;
+  color:var(--navy)
+}
+.subtitle{text-align:center;color:#64748b;margin:0 0 30px}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px
+}
+.card{
+  border:1px solid #e5eaf2;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 5px 18px #10254a12;
+  background:#fff;
+  display:flex;
+  flex-direction:column
+}
+.card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  background:#edf1f7
+}
+.cardbody{
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  flex:1
+}
+.tag{
+  display:inline-block;
+  width:fit-content;
+  background:#e3f7e8;
+  color:#16833b;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold
+}
+.tag.rent{background:#fff0d5;color:#b66a00}
+.card h3{font-size:17px;margin:12px 0 7px}
+.location{color:#64748b;font-size:13px}
+.price{color:var(--blue);font-weight:bold;margin:12px 0}
+.card-actions{
+  margin-top:auto;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+
+.about{background:var(--light);text-align:center}
+.about p{max-width:760px;margin:15px auto;line-height:1.7}
+
+footer{
+  background:var(--navy);
+  color:#fff;
+  padding:35px 5%;
+  display:grid;
+  grid-template-columns:2fr 1fr 2fr 1fr;
+  gap:25px
+}
+footer p,footer a{color:#dbe7ff;line-height:1.8}
+
+.btn,button{transition:transform 0.2s ease}
+.btn:active,button:active{animation:buttonDance 0.45s ease}
+
+@keyframes buttonDance{
+  0%{transform:scale(1) rotate(0deg)}
+  25%{transform:scale(1.1) rotate(-4deg)}
+  50%{transform:scale(0.94) rotate(4deg)}
+  75%{transform:scale(1.05) rotate(-2deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:repeat(2,1fr)}
+  footer{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:35px 5%}
+}
+
+@media(max-width:600px){
+  nav{align-items:flex-start;gap:12px;flex-direction:column}
+  .links{gap:10px}
+  .searchbox{flex-direction:column}
+  .cards{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr}
+  .top{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+  <span>☎ +250 788 504 226</span>
+  <span>✉ hategekimanahubert94@gmail.com</span>
+  <span>📍 Ruyenzi - Kigali</span>
+</div>
+
+<nav>
+  <a class="brand" href="index.html">⌂ Uber<span>Space</span></a>
+
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="#properties">Properties</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+    <a class="btn" href="post-property.html">＋ Post Property</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Find Your Dream Home with <span>UberSpace</span></h1>
+    <p>Amazu meza, ibibanza n'ubutaka mu Rwanda</p>
+
+    <div class="searchbox">
+
+      <select id="type">
+        <option value="all">All Properties</option>
+        <option value="sale">For Sale</option>
+        <option value="rent">For Rent</option>
+      </select>
+
+      <select id="place">
+        <option value="all">All Locations</option>
+
+        <optgroup label="Kigali City">
+          <option>Gasabo</option>
+          <option>Kicukiro</option>
+          <option>Nyarugenge</option>
+        </optgroup>
+
+        <optgroup label="Northern Province">
+          <option>Burera</option>
+          <option>Gakenke</option>
+          <option>Gicumbi</option>
+          <option>Rulindo</option>
+          <option>Musanze</option>
+        </optgroup>
+
+        <optgroup label="Southern Province">
+          <option>Gisagara</option>
+          <option>Huye</option>
+          <option>Kamonyi</option>
+          <option>Muhanga</option>
+          <option>Nyamagabe</option>
+          <option>Nyanza</option>
+          <option>Nyaruguru</option>
+          <option>Ruhango</option>
+        </optgroup>
+
+        <optgroup label="Eastern Province">
+          <option>Bugesera</option>
+          <option>Gatsibo</option>
+          <option>Kayonza</option>
+          <option>Kirehe</option>
+          <option>Ngoma</option>
+          <option>Nyagatare</option>
+          <option>Rwamagana</option>
+        </optgroup>
+
+        <optgroup label="Western Province">
+          <option>Karongi</option>
+          <option>Ngororero</option>
+          <option>Nyabihu</option>
+          <option>Nyamasheke</option>
+          <option>Rubavu</option>
+          <option>Rusizi</option>
+          <option>Rutsiro</option>
+        </optgroup>
+      </select>
+
+      <input id="search" placeholder="Search properties...">
+
+      <button class="btn" onclick="filterProperties()">⌕ Search</button>
+
+    </div>
+  </div>
+</header>
+
+<div class="features">
+  <div>🛡 Trusted & Secure
+    <small>Umutekano wawe ni ingenzi</small>
+  </div>
+  <div>🤝 Professional Support
+    <small>Turi hano kugufasha</small>
+  </div>
+  <div>🏠 Wide Selection
+    <small>Amazu n'ibibanza</small>
+  </div>
+  <div>⚡ Fast & Easy
+    <small>Gura cyangwa ukodeshe vuba</small>
+  </div>
+</div>
+
+<section id="properties">
+  <h2 class="section-title">Featured Properties</h2>
+  <p class="subtitle">Discover our best properties in Rwanda</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">About UberSpace</h2>
+
+  <p>
+    UberSpace igufasha kubona amazu, ibibanza n'ubutaka byo kugura
+    cyangwa gukodesha mu Rwanda.
+    Intego yacu ni uguhuza abantu n'imitungo ibabereye mu buryo bworoshye.
+  </p>
+
+  <button class="btn"
+    onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    Twandikire
+  </button>
+</section>
+
+<footer id="contact">
+
+  <div>
+    <h2>⌂ UberSpace</h2>
+    <p>Dream • Buy • Live Better</p>
+  </div>
+
+  <div>
+    <h3>Quick Links</h3>
+    <p>
+      <a href="index.html">Home</a><br>
+      <a href="#properties">Properties</a><br>
+      <a href="#about">About Us</a>
+    </p>
+  </div>
+
+  <div>
+    <h3>Contact Us</h3>
+    <p>
+      ☎ +250 788 504 226<br>
+      ✉ hategekimanahubert94@gmail.com<br>
+      📍 Ruyenzi - Kigali
+    </p>
+  </div>
+
+  <div>
+    <h3>Our promise</h3>
+    <p>Better Homes.<br>A Better Rwanda.</p>
+  </div>
+
+</footer>
+
+<!-- PROPERTY DATA -->
+<script src="plots-data.js"></script>
+
+<script>
+
+/* GET PROPERTY DATA */
+
+const cardsBox = document.getElementById("cards");
+
+let properties = getAllUberSpaceProperties();
+
+
+/* HTML SECURITY */
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+
+/* GET CORRECT IMAGE PATH */
+
+function getPropertyImage(property){
+
+  if(property.img){
+    return property.img;
+  }
+
+  if(
+    Array.isArray(property.gallery) &&
+    property.gallery.length > 0
+  ){
+
+    const firstPhoto = property.gallery[0];
+
+    if(typeof firstPhoto === "string"){
+      return firstPhoto;
+    }
+
+    if(firstPhoto && firstPhoto.local){
+      return firstPhoto.local;
+    }
+
+  }
+
+  return "";
+
+}
+
+
+/* DISPLAY PROPERTIES */
+
+function render(list){
+
+  if(!list.length){
+    cardsBox.innerHTML =
+      "<p>Nta mitungo yabonetse. Gerageza gushakisha ahandi.</p>";
+    return;
+  }
+
+  cardsBox.innerHTML = list.map((p, idx) => {
+
+    const propId = encodeURIComponent(p.id || `prop-${idx}`);
+
+    const imagePath = getPropertyImage(p);
+
+    const imageHTML = imagePath
+      ? `<img
+           src="${escapeHTML(imagePath)}"
+           alt="${escapeHTML(p.name)}"
+           onerror="this.onerror=null;this.style.display='none';"
+         >`
+      : "";
+
+    return `
+
+      <article class="card">
+
+        ${imageHTML}
+
+        <div class="cardbody">
+
+          <span class="tag ${p.type === "rent" ? "rent" : ""}">
+            ${p.type === "rent" ? "For Rent" : "For Sale"}
+          </span>
+
+          <h3>${escapeHTML(p.name)}</h3>
+
+          <div class="location">
+            📍 ${escapeHTML(p.loc || "Rwanda")}
+          </div>
+
+          <div class="price">
+            ${escapeHTML(p.price)}
+          </div>
+
+          <div class="card-actions">
+
+            <a class="btn sm"
+              href="property-details.html?id=${propId}">
+              View Details →
+            </a>
+
+            <button class="btn sm outline"
+              onclick="contactProperty('${escapeHTML(p.name)}')">
+              WhatsApp
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    `;
+
+  }).join("");
+
+}
+
+
+/* SEARCH AND FILTER */
+
+function filterProperties(){
+
+  const q = document.getElementById("search").value.toLowerCase().trim();
+
+  const t = document.getElementById("type").value;
+
+  const l = document.getElementById("place").value;
+
+  properties = getAllUberSpaceProperties();
+
+  const filtered = properties.filter(p => {
+
+    const name = String(p.name || "").toLowerCase();
+
+    const loc = String(p.loc || "").toLowerCase();
+
+    const sector = String(p.sector || "").toLowerCase();
+
+    const description = String(p.description || "").toLowerCase();
+
+    return (
+
+      (
+        name.includes(q) ||
+        loc.includes(q) ||
+        sector.includes(q) ||
+        description.includes(q)
+      ) &&
+
+      (t === "all" || p.type === t) &&
+
+      (l === "all" || loc.includes(l.toLowerCase()))
+
+    );
+
+  });
+
+  render(filtered);
+
+}
+
+
+/* WHATSAPP CONTACT */
+
+function contactProperty(name){
+
+  const msg = encodeURIComponent(
+    "Muraho, ndifuza amakuru kuri " + name + " kuri UberSpace."
+  );
+
+  window.open(
+    "https://wa.me/250788504226?text=" + msg,
+    "_blank"
+  );
+
+}
+
+
+/* DISPLAY ALL PROPERTIES WHEN WEBSITE OPENS */
+
+render(properties);
+
+</script>
+
+</body>
+</html>

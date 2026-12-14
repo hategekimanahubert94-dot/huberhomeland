@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Details | UberSpace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d;line-height:1.7}
+header{background:#06265b;color:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
+.brand{color:#fff;text-decoration:none;font-size:25px;font-weight:bold}
+.brand span{color:#ffbf20}
+.back{color:#fff;text-decoration:none;font-weight:bold}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.location{color:#64748b;margin-bottom:20px}
+.gallery{background:#fff;padding:12px;border-radius:12px;margin-bottom:25px}
+.main-photo{width:100%;height:440px;object-fit:cover;border-radius:9px;display:block}
+.thumbnails{display:flex;gap:10px;margin-top:12px;overflow-x:auto}
+.thumbnails img{width:120px;height:85px;object-fit:cover;border-radius:7px;cursor:pointer;border:3px solid transparent}
+.thumbnails img.active{border-color:#0756c9}
+.price{color:#0756c9;font-size:27px;font-weight:bold;margin:15px 0}
+.section{background:#fff;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000008}
+.section h2{color:#06265b;font-size:21px;margin-bottom:16px;border-bottom:2px solid #edf1f7;padding-bottom:10px}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.info{border-bottom:1px solid #edf1f7;padding-bottom:10px}
+.info span{display:block;color:#718096;font-size:14px}
+.info strong{font-size:16px}
+.wa-btn{display:inline-block;background:#16833b;color:#fff;padding:12px 20px;border-radius:24px;text-decoration:none;font-weight:bold;margin-top:12px}
+footer{text-align:center;padding:25px;background:#06265b;color:#fff;margin-top:40px}
+@media(max-width:650px){
+  header{padding:15px}
+  .container{margin-top:20px}
+  .main-photo{height:270px}
+  .info-grid{grid-template-columns:1fr}
+  .section{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">⌂ Uber<span>Space</span></a>
+  <a class="back" href="index.html#properties">← Back to Properties</a>
+</header>
+
+<div class="container">
+  <h1 id="propTitle">Property Details</h1>
+  <p class="location" id="propLocation">Rwanda</p>
+
+  <div class="gallery">
+    <img id="mainPhoto" class="main-photo" src="" alt="Property photo">
+    <div class="thumbnails" id="thumbnails"></div>
+  </div>
+
+  <div class="section">
+    <div class="price" id="propPrice"></div>
+    <a id="waLink" class="wa-btn" target="_blank" href="#">Baza kuri WhatsApp</a>
+
+    <div class="info-grid" style="margin-top:20px">
+      <div class="info"><span>Category</span><strong id="propCategory">Plot / Land</strong></div>
+      <div class="info"><span>Listed as</span><strong id="propListingType">For Sale</strong></div>
+      <div class="info"><span>District</span><strong id="propDistrict">-</strong></div>
+      <div class="info"><span>Sector / Area</span><strong id="propArea">-</strong></div>
+      <div class="info"><span>Zoning</span><strong id="propZoning">Residential</strong></div>
+      <div class="info"><span>Size</span><strong id="propSize">Available on request</strong></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Description</h2>
+    <p id="propDescription"></p>
+  </div>
+</div>
+
+<footer>
+  © 2026 UberSpace. All Rights Reserved.
+</footer>
+
+<script src="plots-data.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const targetId = params.get("id");
+const list = getAllUberSpaceProperties();
+const prop = list.find(item => String(item.id) === String(targetId)) || list[0];
+
+if (prop) {
+  document.title = `${prop.name} | UberSpace`;
+  document.getElementById("propTitle").textContent = prop.name;
+  document.getElementById("propLocation").textContent =
+    `${prop.loc} District${prop.area ? ", " + prop.area : ""}`;
+  document.getElementById("propPrice").textContent = prop.price;
+  document.getElementById("propCategory").textContent = prop.category || prop.propertyType || "Plot / Land";
+  document.getElementById("propListingType").textContent = prop.type === "rent" ? "For Rent" : "For Sale";
+  document.getElementById("propDistrict").textContent = prop.loc || "-";
+  document.getElementById("propArea").textContent = prop.area || prop.sector || prop.loc || "-";
+  document.getElementById("propZoning").textContent = prop.zoning || "Residential";
+  document.getElementById("propSize").textContent = prop.size || "Available on request";
+  document.getElementById("propDescription").textContent =
+    prop.description || "Ikibanza kigurishwa kiri mu Rwanda.";
+
+  const msg = encodeURIComponent("Muraho, ndifuza amakuru kuri " + prop.name + " kuri UberSpace.");
+  document.getElementById("waLink").href = "https://wa.me/250788504226?text=" + msg;
+
+  const photos = (Array.isArray(prop.gallery) && prop.gallery.length)
+    ? prop.gallery
+    : [{ local: prop.img || PLOT_ONLINE_FALLBACKS[0], fallback: prop.img || PLOT_ONLINE_FALLBACKS[0] }];
+
+  const mainPhoto = document.getElementById("mainPhoto");
+  mainPhoto.alt = prop.name;
+  attachFolderImage(mainPhoto, photos[0]);
+
+  const thumbs = document.getElementById("thumbnails");
+  thumbs.innerHTML = "";
+
+  photos.forEach((pObj, i) => {
+    const thumb = document.createElement("img");
+    thumb.alt = `${prop.name} photo ${i + 1}`;
+    if (i === 0) thumb.className = "active";
+    thumb.onclick = function () {
+      attachFolderImage(mainPhoto, pObj);
+      document.querySelectorAll("#thumbnails img").forEach(img => img.classList.remove("active"));
+      thumb.classList.add("active");
+    };
+    attachFolderImage(thumb, pObj);
+    thumbs.appendChild(thumb);
+  });
+}
+</script>
+</body>
+</html>

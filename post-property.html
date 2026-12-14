@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Property | UberSpace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
+header{background:#06265b;color:#fff;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.brand{font-size:28px;font-weight:bold;color:#fff;text-decoration:none}
+.brand span{color:#ffbf20}
+.back{background:#fff;color:#0756c9;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:bold}
+.container{max-width:750px;margin:40px auto;padding:20px}
+h1{text-align:center;color:#06265b}
+.subtitle{text-align:center;color:#64748b;margin-bottom:30px}
+form{background:#fff;padding:30px;border-radius:15px;box-shadow:0 5px 25px #0001}
+label{display:block;font-weight:bold;margin-top:18px}
+input,select,textarea{width:100%;padding:13px;margin-top:8px;border:1px solid #dce3ef;border-radius:8px;font-size:15px}
+textarea{min-height:120px}
+button{margin-top:25px;width:100%;padding:15px;border:0;background:#0756c9;color:#fff;font-size:16px;font-weight:bold;border-radius:25px;cursor:pointer}
+button:hover{background:#06265b}
+footer{text-align:center;background:#06265b;color:#fff;padding:20px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">⌂ Uber<span>Space</span></a>
+  <a class="back" href="index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+  <h1>Post Your Property</h1>
+  <p class="subtitle">Shyira inzu cyangwa ikibanza cyawe kuri UberSpace</p>
+
+  <form id="propertyForm">
+    <label>Property Name / Izina ry'umutungo</label>
+    <input id="propertyName" type="text" placeholder="Urugero: Modern House in Kigali" required>
+
+    <label>Property Type / Ubwoko bw'umutungo</label>
+    <select id="propertyType" required>
+      <option value="">Choose Type</option>
+      <option value="House">House</option>
+      <option value="Land">Land</option>
+      <option value="Apartment">Apartment</option>
+      <option value="Commercial Property">Commercial Property</option>
+    </select>
+
+    <label>Listing Type / Igikorwa</label>
+    <select id="listingType" required>
+      <option value="">Choose Listing Type</option>
+      <option value="sale">For Sale</option>
+      <option value="rent">For Rent</option>
+    </select>
+
+    <label>Price (RWF) / Igiciro</label>
+    <input id="propertyPrice" type="number" min="1" placeholder="Enter price" required>
+
+    <label>Location / Aho biherereye</label>
+    <input id="propertyLocation" type="text" placeholder="Urugero: Kigali, Ruyenzi..." required>
+
+    <label>Property Description / Ibisobanuro</label>
+    <textarea id="propertyDescription" placeholder="Describe your property..." required></textarea>
+
+    <label>Property Image / Ifoto y'umutungo</label>
+    <input id="propertyImage" type="file" accept="image/*" required>
+
+    <button type="submit">Submit Property</button>
+  </form>
+</div>
+
+<footer>
+  © 2026 UberSpace | Amazu n'Ibibanza mu Rwanda
+</footer>
+
+<script>
+document.getElementById("propertyForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("propertyName").value;
+  const propertyType = document.getElementById("propertyType").value;
+  const type = document.getElementById("listingType").value;
+  const price = document.getElementById("propertyPrice").value;
+  const loc = document.getElementById("propertyLocation").value;
+  const description = document.getElementById("propertyDescription").value;
+  const file = document.getElementById("propertyImage").files[0];
+
+  if(!file || !file.type.startsWith("image/")){
+    alert("Hitamo ifoto y'umutungo.");
+    return;
+  }
+
+  if(file.size > 1500000){
+    alert("Ifoto iraremereye. Hitamo ifoto itarengeje 1.5MB.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(){
+    try{
+      const property = {
+        id: "custom-" + Date.now(),
+        name: name,
+        propertyType: propertyType,
+        type: type,
+        price: Number(price).toLocaleString("en-US") + " RWF",
+        loc: loc,
+        description: description,
+        img: reader.result,
+        gallery: [{ local: reader.result, fallback: reader.result }]
+      };
+
+      const saved = JSON.parse(localStorage.getItem("uberSpaceProperties") || "[]");
+      saved.unshift(property);
+      localStorage.setItem("uberSpaceProperties", JSON.stringify(saved));
+
+      alert("Umutungo wawe wongewe muri UberSpace!");
+      window.location.href = "index.html";
+    }catch(error){
+      alert("Ntibyashobotse kubika umutungo. Gerageza ifoto ntoya.");
+    }
+  };
+
+  reader.onerror = function(){
+    alert("Habaye ikibazo mu gusoma ifoto.");
+  };
+
+  reader.readAsDataURL(file);
+});
+</script>
+</body>
+</html>
